@@ -84,6 +84,7 @@
   }
 }
 
+@layer components {
 /* ── Tipografía editorial ──────────────────────────────────────────── */
 
 .display-xl,
@@ -401,6 +402,26 @@
   }
 }
 
+/* ── Hero: alturas sujetas al viewport ─────────────────────────────── */
+
+.hero-photo {
+  height: clamp(160px, 30vh, 320px);
+}
+
+.hero-scene {
+  height: clamp(80px, 14vh, 176px);
+}
+
+@media (max-width: 767px) {
+  .hero-photo {
+    height: clamp(130px, 18vh, 200px);
+  }
+
+  .hero-scene {
+    height: clamp(64px, 9vh, 96px);
+  }
+}
+
 /* ── Ornamentos ────────────────────────────────────────────────────── */
 
 .court-lines {
@@ -453,6 +474,8 @@
 
 .count-up {
   font-variant-numeric: tabular-nums;
+}
+
 }
 
 /* ── Movimiento reducido ───────────────────────────────────────────── */
