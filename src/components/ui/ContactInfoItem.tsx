@@ -5,36 +5,36 @@ interface ContactInfoItemProps {
   label: string;
   value: string;
   link: string | null;
+  labelClassName?: string;
+  valueClassName?: string;
 }
 
-const ContactInfoItem = ({
+export const ContactInfoItem = ({
   icon: Icon,
   label,
   value,
   link,
+  labelClassName = "bg-white text-ink",
+  valueClassName = "text-white",
 }: ContactInfoItemProps) => (
-  <div className="flex items-center gap-3">
-    <span className="text-lime-neon/60 w-5">
-      <Icon size={18} />
+  <div className="flex items-center gap-4">
+    <span className="flex h-11 w-11 flex-none items-center justify-center border-[3px] border-ink bg-white text-ink shadow-brutal-sm">
+      <Icon size={20} strokeWidth={2.5} aria-hidden="true" />
     </span>
-
     <div>
-      <div className="font-mono text-[10px] text-slate/50 uppercase tracking-wider">
+      <span className={`label-sm inline-block border-2 border-ink px-2 py-1 ${labelClassName}`}>
         {label}
-      </div>
-
+      </span>
       {link ? (
         <a
           href={link}
-          className="text-slate/80 text-sm hover:text-lime-neon transition-colors"
+          className={`body-md mt-1 block underline-offset-4 hover:underline ${valueClassName}`}
         >
           {value}
         </a>
       ) : (
-        <span className="text-slate/80 text-sm">{value}</span>
+        <span className={`body-md mt-1 block ${valueClassName}`}>{value}</span>
       )}
     </div>
   </div>
 );
-
-export default ContactInfoItem;

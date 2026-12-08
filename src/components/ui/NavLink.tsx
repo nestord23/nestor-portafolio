@@ -6,25 +6,20 @@ interface NavLinkProps {
   className?: string;
 }
 
-const NavLink = ({
-  id,
-  name,
-  isActive,
-  onClick,
-  className = "",
-}: NavLinkProps) => (
+export const NavLink = ({ id, name, isActive, onClick, className = "" }: NavLinkProps) => (
   <a
     href={`#${id}`}
-    onClick={(e) => {
-      e.preventDefault();
+    onClick={(event) => {
+      event.preventDefault();
       onClick(id);
     }}
-    className={`font-mono text-xs tracking-widest uppercase transition-all duration-300 ${
-      isActive ? "text-neon" : "text-slate hover:text-lime-neon/70"
+    aria-current={isActive ? "page" : undefined}
+    className={`label-sm inline-flex items-center border-[3px] border-ink px-4 py-2 transition-all duration-200 ${
+      isActive
+        ? "bg-cavs-gold text-ink shadow-brutal-sm"
+        : "bg-paper text-ink hover:bg-paper-muted"
     } ${className}`}
   >
     {name}
   </a>
 );
-
-export default NavLink;

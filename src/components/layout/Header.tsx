@@ -1,164 +1,81 @@
-  import { useState, useEffect, useRef } from "react";
-import { m } from "framer-motion";
+import { useState } from "react";
 import { Menu } from "lucide-react";
-import NavLink from "../ui/NavLink";
+import { m } from "framer-motion";
+import { Rosary } from "../brand/Ornaments";
+import { NavLink } from "../ui/NavLink";
+import { SECTION_IDS, SECTION_LABELS, type SectionId } from "../../lib/navigation";
 import MobileMenu from "./MobileMenu";
 
-interface Section {
-  id: string;
-  name: string;
+interface HeaderProps {
+  active: SectionId;
+  onNavigate: (id: SectionId) => void;
 }
 
-const SECTIONS: Section[] = [
-  { id: "inicio", name: "Inicio" },
-  { id: "sobre-mi", name: "Sobre mí" },
-  { id: "proyectos", name: "Proyectos" },
-  { id: "experiencia", name: "Experiencia" },
-  { id: "contacto", name: "Contacto" },
-];
-
-const SCROLL_BLUR_THRESHOLD = 50; // px scrolleados antes de activar el fondo con blur
-const ACTIVE_SECTION_OFFSET = 100; // margen para detectar la sección activa
-const DEFAULT_HEADER_HEIGHT = 70; // fallback si el header aún no midió su altura
-const SCROLL_LOCK_DURATION = 1000; // ms que se ignora el scroll spy tras un click
-
-const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("inicio");
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const isScrolling = useRef(false);
-  const headerRef = useRef<HTMLElement | null>(null);
-  const scrollLockTimeoutRef = useRef<number | null>(null);
-  const rafIdRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const updateScrollState = () => {
-      setIsScrolled(window.scrollY > SCROLL_BLUR_THRESHOLD);
-
-      if (!isScrolling.current) {
-        const scrollPosition = window.scrollY + ACTIVE_SECTION_OFFSET;
-
-        const current = SECTIONS.find((section) => {
-          const element = document.getElementById(section.id);
-          if (!element) return false;
-          const { offsetTop, offsetHeight } = element;
-          return (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          );
-        });
-
-        if (current) setActiveSection(current.id);
-      }
-
-      rafIdRef.current = null;
-    };
-
-    const handleScroll = () => {
-      if (rafIdRef.current === null) {
-        rafIdRef.current = requestAnimationFrame(updateScrollState);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    updateScrollState();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (scrollLockTimeoutRef.current !== null) {
-        clearTimeout(scrollLockTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  // Bloquea el scroll del body mientras el menú móvil está abierto
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMobileMenuOpen]);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (!element) return;
-
-    setActiveSection(sectionId);
-    setIsMobileMenuOpen(false);
-    isScrolling.current = true;
-
-    const headerHeight = headerRef.current?.offsetHeight ?? DEFAULT_HEADER_HEIGHT;
-    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-
-    window.scrollTo({
-      top: elementPosition - headerHeight,
-      behavior: "smooth",
-    });
-
-    if (scrollLockTimeoutRef.current !== null) {
-      clearTimeout(scrollLockTimeoutRef.current);
-    }
-    scrollLockTimeoutRef.current = window.setTimeout(() => {
-      isScrolling.current = false;
-    }, SCROLL_LOCK_DURATION);
-  };
+const Header = ({ active, onNavigate }: HeaderProps) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeIndex = SECTION_IDS.indexOf(active);
 
   return (
     <>
       <m.header
-        ref={headerRef}
-        className={`header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "glass-panel backdrop-blur-2xl" : "bg-transparent"
-        }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.3 }}
+        className="sticky top-0 z-50 border-b-4 border-ink bg-paper"
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
-        <div className="max-w-6xl mx-auto px-6 h-[70px] flex items-center justify-between">
-          <button type="button"
-            onClick={() => scrollToSection("inicio")}
-            className="font-mono text-neon text-sm tracking-wider hover:opacity-80 transition-opacity"
+        <nav
+          aria-label="Navegación principal"
+          className="section-shell flex h-16 items-center justify-between gap-4 md:h-20"
+        >
+          <a
+            href="#inicio"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate("inicio");
+            }}
+            className="flex items-center gap-3"
+            aria-label="Ir al inicio"
           >
-            ~/nestor-montenegro
-          </button>
+            <span className="flex h-10 w-10 items-center justify-center border-[3px] border-ink bg-cavs-wine font-anton text-lg text-paper shadow-brutal-sm md:h-11 md:w-11">
+              NM
+            </span>
+            <span className="title-md uppercase lg:hidden">Néstor M.</span>
+            <span className="title-lg hidden uppercase lg:inline">Néstor Montenegro</span>
+          </a>
 
-          <nav>
-            <ul className="hidden md:flex items-center gap-8">
-              {SECTIONS.map((section) => (
-                <li key={section.id}>
-                  <NavLink
-                    id={section.id}
-                    name={section.name}
-                    isActive={activeSection === section.id}
-                    onClick={scrollToSection}
-                  />
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="hidden items-center md:flex" aria-hidden="true">
+            <Rosary count={5} size={20} activeIndex={activeIndex} activeColor="#FDBB30" />
+          </div>
 
-          <button type="button"
-            onClick={() => setIsMobileMenuOpen(true)}
+          <div className="hidden items-center gap-2 md:flex">
+            {SECTION_IDS.map((id) => (
+              <NavLink
+                key={id}
+                id={id}
+                name={SECTION_LABELS[id]}
+                isActive={active === id}
+                onClick={(value) => onNavigate(value as SectionId)}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
             aria-label="Abrir menú"
-            className="md:hidden text-slate hover:text-lime-neon transition-colors"
+            className="flex h-11 w-11 items-center justify-center border-[3px] border-ink bg-cavs-gold text-ink shadow-brutal-sm md:hidden"
           >
-            <Menu size={22} />
+            <Menu size={22} strokeWidth={2.5} aria-hidden="true" />
           </button>
-        </div>
+        </nav>
       </m.header>
 
       <MobileMenu
-        isOpen={isMobileMenuOpen}
-        sections={SECTIONS}
-        activeSection={activeSection}
-        onNavigate={scrollToSection}
-        onClose={() => setIsMobileMenuOpen(false)}
+        active={active}
+        onNavigate={onNavigate}
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
       />
     </>
   );

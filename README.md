@@ -1,21 +1,23 @@
-# Portafolio — Néstor Montenegro
+# Néstor Montenegro — Portafolio
 
-[![Deployed on Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-✓-F38020?logo=cloudflare)](https://nestor-portafolio.pages.dev)
-[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react)](https://react.dev)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-✓-F38020?logo=cloudflare)](https://nestor-portafolio.pages.dev)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite)](https://vite.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)](https://vite.dev)
 
-Portafolio web profesional con diseño moderno, animaciones fluidas y arquitectura optimizada. Construido con React 19, TypeScript y Vite.
+Portafolio de una sola página para **Néstor Montenegro**, Desarrollador Full Stack de Guatemala. Diseño neobrutalista editorial sobre papel crema y tinta, con paletas secuenciales inspiradas en las franquicias de LeBron James.
 
-## Stack Tecnológico
+## Stack
 
 | Categoría | Tecnologías |
-|-----------|-------------|
-| **Core** | React 19.3, TypeScript 5.8, Vite 8.3 |
-| **Animaciones** | Framer Motion 12.42, Three.js 0.184, typewriter-effect 2.22 |
-| **UI / Iconos** | Lucide React 0.525, React Icons 5.7 |
-| **Estilos** | Tailwind CSS 4.3, diseño responsivo |
-| **Calidad** | ESLint 9.39, TypeScript-Eslint 8.72 |
+|---|---|
+| Core | React 19, TypeScript 5.8, Vite 8 |
+| Estilos | Tailwind CSS 4 |
+| Animación | Framer Motion (`LazyMotion` + `m`), Three.js con shaders GLSL |
+| Iconos | Lucide React, React Icons |
+| Tipografía | Anton y Space Grotesk (Google Fonts) |
+| PWA | `vite-plugin-pwa` + Workbox |
+| Calidad | ESLint 9 + typescript-eslint |
 
 ## Requisitos
 
@@ -24,30 +26,28 @@ Portafolio web profesional con diseño moderno, animaciones fluidas y arquitectu
 
 ```bash
 pnpm install
-pnpm dev      # servidor de desarrollo en http://localhost:3000
-pnpm lint     # ESLint
-pnpm build    # TypeScript + build de producción
-pnpm preview  # previsualizar el build
+pnpm dev      # http://localhost:3000
+pnpm lint
+pnpm build
+pnpm preview
 ```
 
-## Sobre mí
+## Estructura
 
-Desarrollador **Full Stack** con pasión por el detalle.
-
-Mi viaje en el desarrollo web comenzó con la curiosidad de entender cómo funcionan las cosas en internet. Hoy, esa curiosidad se ha transformado en una carrera dedicada a crear aplicaciones web robustas, escalables y visualmente impactantes.
-
-Me especializo en el ecosistema de **React** y **TypeScript**, priorizando siempre la experiencia de usuario (UX) y la calidad del código. Creo firmemente que una gran interfaz no solo debe verse bien, sino sentirse instantánea e intuitiva.
-
-**+2** años de experiencia · **+15** proyectos completados · **+10** tecnologías dominadas
-
-### Habilidades
-
-| Categoría | Tecnologías |
-|-----------|-------------|
-| **Frontend** | React, TypeScript, HTML5/CSS3, Tailwind/Sass |
-| **Backend & Tools** | Node.js, Git/GitHub, Vite/Webpack |
-| **Diseño & UX** | Figma, Responsive Design, Accesibilidad, UI Animation |
-| **Bases de Datos** | PostgreSQL, MySQL, Prisma |
+```
+src/
+├── App.tsx                 # Composición y estado de sección activa
+├── index.css               # Tokens, tipografía y componentes neobrutalistas
+├── components/
+│   ├── brand/              # León, rosario, medalla y símbolos propios (SVG)
+│   ├── effects/            # Escenas Three.js: partículas, balón y trayectoria
+│   ├── layout/             # Cabecera, cajón móvil y volver arriba
+│   ├── sections/           # Inicio, Sobre mí, Proyectos, Experiencia, Contacto, Pie
+│   └── ui/                 # Botones, chips, tarjetas y entradas de concierto
+├── data/projects.ts        # Los seis proyectos
+├── lib/                    # Configuración, animaciones, navegación e iconos
+└── types/project.ts
+```
 
 ## Contacto
 
@@ -57,4 +57,4 @@ Me especializo en el ecosistema de **React** y **TypeScript**, priorizando siemp
 
 ---
 
-*Desarrollado por Néstor Montenegro*
+*Desarrollado por Néstor Montenegro · Guatemala*

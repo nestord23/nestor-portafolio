@@ -13,16 +13,16 @@ export default defineConfig({
       injectRegister: "inline",
       includeManifestIcons: false,
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,gif,ico}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,ico,webmanifest}"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       manifest: {
-        name: "Néstor Montenegro - Portafolio",
+        name: "Néstor Montenegro — Desarrollador Full Stack",
         short_name: "Néstor Dev",
-        description: "Portafolio de Néstor Montenegro, Desarrollador Frontend",
+        description: "Portafolio de Néstor Montenegro, Desarrollador Full Stack de Guatemala.",
         lang: "es",
-        theme_color: "#0a0a0a",
-        background_color: "#0a0a0a",
+        theme_color: "#860038",
+        background_color: "#F5EFE0",
         display: "standalone",
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -33,13 +33,12 @@ export default defineConfig({
             type: "image/png",
             purpose: "maskable",
           },
+          { src: "/favicon.svg", sizes: "any", type: "image/svg+xml" },
         ],
       },
     }),
   ],
   server: {
-    // Escuchar en todas las interfaces evita que Vite quede ligado solo a ::1
-    // (IPv6) y que el navegador no pueda conectar por 127.0.0.1.
     host: true,
     port: 3000,
   },
@@ -60,8 +59,8 @@ export default defineConfig({
               maxSize: 400_000,
             },
             {
-              name: "ui",
-              test: /node_modules[\\/](framer-motion|motion-dom|motion-utils|lucide-react|react-icons)[\\/]/,
+              name: "motion",
+              test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
               priority: 10,
             },
           ],

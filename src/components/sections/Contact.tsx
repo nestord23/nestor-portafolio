@@ -1,168 +1,110 @@
 import { m } from "framer-motion";
-import { Phone, Mail, Linkedin, Github, MapPin, type LucideIcon } from "lucide-react";
-import { fadeInUp, slideInLeft, slideInRight } from "../../lib/animations";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { LionMark, RosaryPendant, SaintMedal } from "../brand/Ornaments";
+import { ContactInfoItem } from "../ui/ContactInfoItem";
+import { SectionLabel } from "../ui/SectionLabel";
+import { riseIn, VIEWPORT_ONCE } from "../../lib/animations";
 import {
-  PHONE,
   EMAIL,
-  LOCATION,
-  LINKEDIN_URL,
   GITHUB_URL,
-  toTelLink,
+  LINKEDIN_URL,
+  LOCATION,
+  PHONE,
   toMailLink,
+  toTelLink,
 } from "../../lib/siteConfig";
-import ContactInfoItem from "../ui/ContactInfoItem";
 
-interface ContactItem {
-  icon: LucideIcon;
-  label: string;
-  value: string;
-  link: string | null;
-}
-
-interface SocialLink {
-  icon: LucideIcon;
-  label: string;
-  url: string;
-}
-
-const CONTACT_INFO: ContactItem[] = [
-  {
-    icon: Phone,
-    label: "Teléfono",
-    value: PHONE,
-    link: toTelLink(PHONE),
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: EMAIL,
-    link: toMailLink(EMAIL),
-  },
-  {
-    icon: MapPin,
-    label: "Ubicación",
-    value: LOCATION,
-    link: null,
-  },
+const CONTACT_INFO = [
+  { icon: Phone, label: "Teléfono", value: PHONE, link: toTelLink(PHONE) },
+  { icon: Mail, label: "Correo", value: EMAIL, link: toMailLink(EMAIL) },
+  { icon: MapPin, label: "Ubicación", value: LOCATION, link: null },
 ];
 
-const SOCIAL_LINKS: SocialLink[] = [
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    url: LINKEDIN_URL,
-  },
-  {
-    icon: Github,
-    label: "GitHub",
-    url: GITHUB_URL,
-  },
+const SOCIAL = [
+  { label: "IN", name: "LinkedIn", url: LINKEDIN_URL },
+  { label: "GH", name: "GitHub", url: GITHUB_URL },
 ];
 
-const SERVICES: string[] = [
-  "Desarrollo Frontend (React, JavaScript, TypeScript)",
-  "Integración de APIs REST",
-  "Construcción de componentes reutilizables",
-  "Diseño Responsivo",
+const SERVICES = [
+  "Desarrollo Full Stack",
+  "APIs REST",
+  "Componentes reutilizables",
+  "Diseño responsivo",
 ];
 
-const Contact = () => {
-  return (
-    <section id="contacto" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <m.div
-          className="text-center mb-16"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl md:text-4xl font-sora font-bold gradient-text mb-3">
-            Contacto
-          </h2>
-          <p className="font-mono text-sm text-slate/60">
-            Abierto a oportunidades laborales en desarrollo web
+const Contact = () => (
+  <section id="contacto" className="bg-sixers-blue py-10 text-white md:py-20">
+    <div className="section-shell">
+      <SectionLabel tone="white" className="mb-6">05 · Contacto</SectionLabel>
+
+      <m.div
+        variants={riseIn}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+        className="grid gap-10 lg:grid-cols-12"
+      >
+        <div className="lg:col-span-7">
+          <h2 className="display-lg text-white">¿Hablámos?</h2>
+          <p className="body-lg mt-3 max-w-xl text-white/90">
+            Abierto a oportunidades en desarrollo web. Si buscas alguien con criterio, código
+            claro y orientación a resultados, escribeme.
           </p>
-        </m.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <m.div
-            className="glass-panel rounded-lg p-8"
-            variants={slideInLeft}
-            initial="hidden"
-            whileInView="visible"
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="font-mono text-sm text-white/60 tracking-wider uppercase mb-6">
-              Información de contacto
-            </h3>
+          <div className="mt-10 space-y-5">
+            {CONTACT_INFO.map((item) => (
+              <ContactInfoItem key={item.label} {...item} />
+            ))}
+          </div>
 
-            <div className="space-y-4 mb-8">
-              {CONTACT_INFO.map((item) => (
-                <ContactInfoItem key={item.label} {...item} />
-              ))}
+          <div className="mt-10 flex gap-4">
+            {SOCIAL.map((social) => (
+              <a
+                key={social.label}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="flex h-11 w-11 items-center justify-center border-[3px] border-ink bg-white font-anton text-lg text-ink shadow-brutal-sm transition-transform duration-200 hover:-translate-x-[3px] hover:-translate-y-[3px] md:h-14 md:w-14"
+              >
+                {social.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative lg:col-span-5">
+          <div className="brutal-card relative h-full bg-paper p-6 text-ink md:p-8">
+            <div aria-hidden="true" className="absolute -right-2 -top-2 opacity-20">
+              <SaintMedal size={48} />
             </div>
-
-            <h4 className="font-mono text-xs text-slate/50 tracking-wider uppercase mb-3">
-              Sígueme en redes
-            </h4>
-            <div className="flex gap-3">
-              {SOCIAL_LINKS.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <m.a
-                    key={social.label}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-slate/50 hover:text-lime-neon transition-colors"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    aria-label={social.label}
-                  >
-                    <Icon size={20} />
-                    </m.a>
-                );
-              })}
-            </div>
-          </m.div>
-
-          <m.div
-            className="glass-panel rounded-lg p-8"
-            variants={slideInRight}
-            initial="hidden"
-            whileInView="visible"
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="font-mono text-sm text-white/60 tracking-wider uppercase mb-4">
-              ¿Buscas un desarrollador web?
-            </h3>
-            <p className="text-slate/60 text-sm leading-relaxed mb-6">
-              Actualmente abierto a oportunidades en desarrollo web. Si buscas
-              a alguien con experiencia en React, JavaScript y TypeScript,
-              con capacidad de aprendizaje y orientación a resultados,
-              estaré encantado de conversar.
-            </p>
-
-            <h4 className="font-mono text-xs text-slate/50 tracking-wider uppercase mb-3">
-              Servicios que ofrezco:
-            </h4>
-            <ul className="space-y-2">
+            <span className="label-sm inline-block border-2 border-ink bg-cavs-gold px-2 py-1">
+              Servicios
+            </span>
+            <h3 className="headline-md mt-5">Lo que puedo hacer</h3>
+            <ul className="mt-6 space-y-4">
               {SERVICES.map((service) => (
-                <li key={service} className="font-mono text-xs text-slate/60 flex items-center gap-2">
-                  <span className="text-lime-neon">&gt;</span>
+                <li key={service} className="body-md flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 h-3 w-3 flex-none bg-sixers-red" />
                   {service}
                 </li>
               ))}
             </ul>
-          </m.div>
+
+            <div className="mt-10 flex items-end justify-between border-t-[3px] border-ink pt-6">
+              <p className="label-sm max-w-[180px] leading-tight">
+                Néstor Montenegro · Guatemala
+              </p>
+              <div className="flex items-end gap-3">
+                <LionMark size={40} primary="#006BB6" accent="#ED174C" />
+                <RosaryPendant size={56} />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-  );
-};
+      </m.div>
+    </div>
+  </section>
+);
 
 export default Contact;

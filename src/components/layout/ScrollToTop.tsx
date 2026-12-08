@@ -1,37 +1,30 @@
-import { useState, useEffect } from "react";
-import { m, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
-const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
 const ScrollToTop = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 300);
-    };
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const onScroll = () => setVisible(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {visible && (
         <m.button
-          className="fixed bottom-8 right-8 z-50 w-10 h-10 flex items-center justify-center border border-lime-neon/30 text-lime-neon hover:bg-lime-neon/10 transition-colors"
-          onClick={scrollToTop}
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Volver arriba"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          aria-label="Ir arriba"
+          className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center border-[3px] border-ink bg-cavs-gold text-ink shadow-brutal-sm md:h-12 md:w-12"
         >
-          <ArrowUp size={18} />
+          <ArrowUp size={22} strokeWidth={2.5} aria-hidden="true" />
         </m.button>
       )}
     </AnimatePresence>

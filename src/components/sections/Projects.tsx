@@ -1,24 +1,29 @@
-import SectionHeader from "../ui/SectionHeader";
-import ProjectCard from "../ui/ProjectCard";
+import { SawdustFrieze } from "../brand/Ornaments";
+import { ProjectCard } from "../ui/ProjectCard";
+import { SectionLabel } from "../ui/SectionLabel";
+import { SectionHeader } from "../ui/SectionHeader";
 import { PROJECTS } from "../../data/projects";
 
-const Projects = () => {
-  return (
-    <section id="proyectos" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          title="Proyectos Destacados"
-          subtitle="Una selección de mis trabajos más recientes, desarrollados con React, JavaScript y TypeScript."
-        />
+const Projects = () => (
+  <section id="proyectos" className="bg-cavs-navy py-10 text-paper md:py-20">
+    <SawdustFrieze />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
+    <div className="section-shell mt-10">
+      <SectionLabel tone="gold" className="mb-6">03 · Proyectos</SectionLabel>
+      <SectionHeader
+        title="Proyectos"
+        subtitle="Seis trabajos recientes construidos con React, TypeScript, Node.js, Astro y Rust."
+        titleClassName="text-paper"
+        subtitleClassName="text-paper/80"
+      />
+
+      <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        {PROJECTS.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Projects;

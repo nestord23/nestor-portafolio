@@ -1,5 +1,7 @@
 import { m, type Variants } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
+import { EASE_OUT, VIEWPORT_ONCE, riseInStaggered } from "../../lib/animations";
+import { Chip } from "./Chip";
 
 export interface SkillCategory {
   title: string;
@@ -12,40 +14,36 @@ interface SkillCardProps {
   index: number;
 }
 
-const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+const titleVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: EASE_OUT } },
 };
 
-const SkillCard = ({ category, index }: SkillCardProps) => {
+export const SkillCard = ({ category, index }: SkillCardProps) => {
   const Icon = category.icon;
 
   return (
-    <m.div
-      className="glow-border p-5 pt-6 pb-6 h-full"
-      variants={fadeInUp}
+    <m.article
+      variants={riseInStaggered(index)}
       initial="hidden"
       whileInView="visible"
-      transition={{ duration: 0.5, delay: Math.min(index * 0.1, 0.4) }}
-      viewport={{ once: true }}
+      viewport={VIEWPORT_ONCE}
+      className="brutal-card flex h-full flex-col gap-4 p-6 text-ink transition-transform duration-200 hover:-translate-y-1"
     >
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-neon">
-          <Icon size={18} />
-        </span>
-        <h4 className="font-mono text-sm text-white/80 tracking-wider uppercase">
-          {category.title}
-        </h4>
+      <div className="flex items-center gap-3 border-b-2 border-ink pb-3">
+        <Icon size={24} strokeWidth={2.5} aria-hidden="true" />
+        <h3 className="title-md uppercase">{category.title}</h3>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <m.div
+        variants={titleVariants}
+        className="flex flex-wrap gap-2"
+      >
         {category.skills.map((skill) => (
-          <span key={skill} className="terminal-tag">
+          <Chip key={skill} inner tone="paper">
             {skill}
-          </span>
+          </Chip>
         ))}
-      </div>
-    </m.div>
+      </m.div>
+    </m.article>
   );
 };
-
-export default SkillCard;
