@@ -38,6 +38,9 @@ export default defineConfig({
     }),
   ],
   server: {
+    // Escuchar en todas las interfaces evita que Vite quede ligado solo a ::1
+    // (IPv6) y que el navegador no pueda conectar por 127.0.0.1.
+    host: true,
     port: 3000,
   },
   build: {

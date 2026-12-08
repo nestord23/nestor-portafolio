@@ -14,6 +14,7 @@ import {
   SiTypescript,
   SiVite,
   SiAstro,
+  SiRust,
 } from "react-icons/si";
 
 interface TechIconConfig {
@@ -41,6 +42,7 @@ const TECH_ICON_MAP: Record<string, TechIconConfig> = {
   Vite: { Icon: SiVite, color: "#646CFF" },
   Astro: { Icon: SiAstro, color: "#FF5D01" },
   WebSockets: { Icon: FaNodeJs, color: "#339933" },
+  Rust: { Icon: SiRust, color: "#DEA584" },
 };
 
 const DEFAULT_TECH_ICON: TechIconConfig = { Icon: FaJs, color: "#F7DF1E" };

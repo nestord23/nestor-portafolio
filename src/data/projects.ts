@@ -48,11 +48,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 6,
-    title: "SixEyes Bot",
+    title: "Nexora ERP",
     description:
-      "Bot para Discord que consulta información deportiva y multimedia a través de APIs. Desarrollado con TypeScript.",
-    tech: ["Node.js", "TypeScript", "JavaScript"],
-    githubUrl: "https://github.com/nestord23/sixeyes-bot",
+      "NEXORA es una API REST multiempresa en Rust (Axum + PostgreSQL) que centraliza la gestión de usuarios, inventario, compras, ventas y reportes de PYMES con aislamiento por organización.",
+    tech: ["Rust", "TypeScript"],
+    githubUrl: "https://github.com/nestord23/nexora-erp-api",
     featured: false,
   },
 ];
