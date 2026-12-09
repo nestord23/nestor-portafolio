@@ -31,9 +31,22 @@ const Hero = ({ onNavigate }: HeroProps) => (
     >
       23
     </span>
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-0 opacity-25 md:bottom-0">
-      <LionMark size={96} primary="#860038" accent="#FDBB30" className="md:hidden" />
-      <LionMark size={224} primary="#860038" accent="#FDBB30" className="hidden md:block" />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-6 left-0 opacity-25 md:bottom-0"
+    >
+      <LionMark
+        size={96}
+        primary="#860038"
+        accent="#FDBB30"
+        className="md:hidden"
+      />
+      <LionMark
+        size={224}
+        primary="#860038"
+        accent="#FDBB30"
+        className="hidden md:block"
+      />
     </div>
 
     <div className="section-shell relative z-10 grid grid-cols-1 items-center gap-4 md:grid-cols-12 md:gap-8">
@@ -57,7 +70,11 @@ const Hero = ({ onNavigate }: HeroProps) => (
               key={word}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: 0.15 + index * 0.04, ease: EASE_OUT }}
+              transition={{
+                duration: 0.28,
+                delay: 0.15 + index * 0.04,
+                ease: EASE_OUT,
+              }}
               className="mr-4 inline-block"
             >
               {word}
@@ -78,8 +95,9 @@ const Hero = ({ onNavigate }: HeroProps) => (
         </div>
 
         <p className="body-sm mt-3 max-w-2xl text-ink-muted md:body-lg md:mt-6">
-          Construyo aplicaciones web completas, desde interfaces responsivas hasta APIs REST,
-          con foco en código claro y buena experiencia de usuario.
+          Construyo aplicaciones web completas, desde interfaces responsivas
+          hasta APIs REST, con foco en código claro y buena experiencia de
+          usuario.
         </p>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap md:mt-8 md:gap-4">
@@ -110,7 +128,7 @@ const Hero = ({ onNavigate }: HeroProps) => (
         transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
         className="md:col-span-5"
       >
-        <div className="relative mx-auto max-w-[280px] -rotate-1 border-4 border-ink bg-cavs-gold p-2 shadow-[6px_6px_0px_#860038] md:max-w-none md:-rotate-2 md:p-3">
+        <div className="relative mx-auto max-w-70 -rotate-1 border-4 border-ink bg-cavs-gold p-2 shadow-[6px_6px_0px_#860038] md:max-w-none md:-rotate-2 md:p-3">
           <img
             src={`${import.meta.env.BASE_URL}nestor_profile.jpg`}
             alt="Néstor Montenegro, desarrollador Full Stack"
@@ -119,9 +137,21 @@ const Hero = ({ onNavigate }: HeroProps) => (
             className="hero-photo w-full object-cover"
           />
           <div className="stamp absolute -top-5 right-2 flex h-14 w-14 flex-col items-center justify-center border-[3px] border-ink bg-cavs-navy px-1 text-center text-paper md:-right-6 md:-top-8 md:h-24 md:w-24 md:border-4 md:px-2">
-            <LionMark size={16} primary="#F5EFE0" accent="#FDBB30" className="md:hidden" />
-            <LionMark size={26} primary="#F5EFE0" accent="#FDBB30" className="hidden md:block" />
-            <span className="label-sm mt-1 text-[10px] leading-tight md:text-xs">Código claro</span>
+            <LionMark
+              size={16}
+              primary="#F5EFE0"
+              accent="#FDBB30"
+              className="md:hidden"
+            />
+            <LionMark
+              size={26}
+              primary="#F5EFE0"
+              accent="#FDBB30"
+              className="hidden md:block"
+            />
+            <span className="label-sm mt-1 text-[10px] leading-tight md:text-xs">
+              Código claro
+            </span>
           </div>
         </div>
 
