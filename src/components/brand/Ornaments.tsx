@@ -6,33 +6,89 @@ interface MarkProps {
 export const LionMark = ({
   size = 48,
   className = "",
-  primary = "#14110F",
-  accent = "#14110F",
-}: MarkProps & { primary?: string; accent?: string }) => (
-  <svg
-    viewBox="0 0 64 64"
-    width={size}
-    height={size}
-    aria-hidden="true"
-    focusable="false"
-    className={className}
-  >
-    <g stroke="#14110F" strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" fill="none">
-      <path d="M8 56h48v5H8z" fill={primary} />
-      <path d="M22 56V40c0-5 4-8 9-8h3c5 0 8 3 8 8v16z" fill={accent} />
-      <path
-        d="M13 28l5-9-2-9 8 4 6-10 6 10 8-4-2 9 5 9-8 5-3 7H24l-3-7z"
-        fill={primary}
-      />
-      <path d="M25 27c3-3 11-3 14 0v10c0 5-3 8-7 8s-7-3-7-8z" fill={accent} />
-      <path d="M24 14l2-7 4 5 4-6 4 6 4-5 2 7" />
-      <path d="M28 31h.01M36 31h.01" strokeWidth={3.5} />
-      <path d="M30 38h4" strokeWidth={2.5} />
-      <path d="M43 52c7 0 10-6 8-11" strokeWidth={2.5} />
-      <path d="M32 40v4M20 33l-4-4M44 33l4-4" strokeWidth={1.8} />
-    </g>
-  </svg>
-);
+  primary = "#FDBB30", // melena, cuerpo y patas
+  accent = "#860038", // escudo
+  face = "#F5EFE0", // rostro y cruz
+}: MarkProps & { primary?: string; accent?: string; face?: string }) => {
+  const ink = "#14110F";
+
+  // Siluetas que también se usan para la sombra dura offset.
+  const mane =
+    "M30 3.5L33.4 7.5L38.5 6.3L38.9 11.5L43.8 13.5L41 18L43.8 22.5L38.9 24.5L38.5 29.7L33.4 28.5L30 32.5L26.6 28.5L21.5 29.7L21.1 24.5L16.2 22.5L19 18L16.2 13.5L21.1 11.5L21.5 6.3L26.6 7.5Z";
+  const body = "M19 30Q15 40 16 52V56H44V52Q45 40 41 30Z";
+  const shield = "M21 34H39V46Q39 53 30 57Q21 53 21 46Z";
+  const plinth = "M8 57H52V61H8Z";
+
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <g
+        transform="translate(5 2) scale(0.9)"
+        stroke={ink}
+        strokeWidth={3.2}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        {/* Sombra dura (neobrutalismo) */}
+        <g transform="translate(3 3)" fill={ink}>
+          <path d={mane} />
+          <path d={body} />
+          <path d={shield} />
+          <path d={plinth} />
+        </g>
+
+        {/* Cola con mechón */}
+        <path d="M44 50c7 0 9-6 7-11" fill="none" strokeWidth={2.6} />
+        <circle cx="51" cy="38" r="2.6" fill={primary} />
+
+        {/* Cuerpo y patas traseras */}
+        <path d={body} fill={primary} />
+        <path d="M13 57v-3a3.5 3.5 0 0 1 7 0v3z" fill={primary} />
+        <path d="M40 57v-3a3.5 3.5 0 0 1 7 0v3z" fill={primary} />
+
+        {/* Base */}
+        <path d={plinth} fill={ink} />
+
+        {/* Escudo con cruz pateada */}
+        <path d={shield} fill={accent} />
+        <path
+          d="M28.4 41.4L26.8 36H33.2L31.6 41.4L37 39.8V46.2L31.6 44.6L33.2 50H26.8L28.4 44.6L23 46.2V39.8Z"
+          fill={face}
+          strokeWidth={1.8}
+        />
+
+        {/* Patas delanteras sujetando el escudo */}
+        <circle cx="21" cy="35.5" r="3.2" fill={primary} />
+        <circle cx="39" cy="35.5" r="3.2" fill={primary} />
+        <path d="M20 38.8v1.8M22.5 38.8v1.8M37.5 38.8v1.8M40 38.8v1.8" strokeWidth={1.4} fill="none" />
+
+        {/* Melena en púas */}
+        <path d={mane} fill={primary} />
+
+        {/* Rostro */}
+        <path
+          d="M22.5 13.5Q30 9.5 37.5 13.5L38 21Q37 28 30 28.5Q23 28 22 21Z"
+          fill={face}
+          strokeWidth={2.4}
+        />
+        <path d="M24.3 14.2l4 2.2M35.7 14.2l-4 2.2" strokeWidth={2} fill="none" />
+        <circle cx="27.2" cy="18" r="1.1" fill={ink} stroke="none" />
+        <circle cx="32.8" cy="18" r="1.1" fill={ink} stroke="none" />
+        <path d="M28.3 19h3.4l-1.7 2z" fill={ink} strokeWidth={1.2} />
+
+        {/* Boca abierta rugiendo */}
+        <path d="M26 22.5Q30 21.2 34 22.5L32.8 26.5Q30 28 27.2 26.5Z" fill={ink} strokeWidth={1.5} />
+        <path d="M26.8 22.6l1.1 2.4 1.1-2.2zM31 22.4l1.1 2.2 1.1-2.4z" fill={face} stroke="none" />
+      </g>
+    </svg>
+  );
+};
 
 interface RosaryProps extends MarkProps {
   count?: number;
@@ -56,7 +112,9 @@ export const Rosary = ({
   const horizontal = orientation === "horizontal";
   const viewBox = horizontal ? `0 0 ${length} 28` : `0 0 28 ${length}`;
   const coordinates = Array.from({ length: count }, (_, index) =>
-    horizontal ? { cx: 14 + index * step, cy: 14 } : { cx: 14, cy: 14 + index * step },
+    horizontal
+      ? { cx: 14 + index * step, cy: 14 }
+      : { cx: 14, cy: 14 + index * step },
   );
 
   return (
@@ -113,11 +171,23 @@ export const RosaryPendant = ({ size = 56, className = "" }: MarkProps) => (
 
 export const RosarySeparator = ({ className = "" }: MarkProps) => (
   <div className={`flex w-full items-center justify-center gap-3 ${className}`}>
-    <Rosary count={7} size={11} className="max-w-[38%]" beadColor="#860038" activeColor="#FDBB30" />
+    <Rosary
+      count={7}
+      size={11}
+      className="max-w-[38%]"
+      beadColor="#860038"
+      activeColor="#FDBB30"
+    />
     <div className="stamp flex h-11 w-14 items-center justify-center border-[3px] border-ink bg-cavs-wine shadow-brutal-sm">
       <LionMark size={30} primary="#FDBB30" accent="#FDBB30" />
     </div>
-    <Rosary count={7} size={11} className="max-w-[38%]" beadColor="#860038" activeColor="#FDBB30" />
+    <Rosary
+      count={7}
+      size={11}
+      className="max-w-[38%]"
+      beadColor="#860038"
+      activeColor="#FDBB30"
+    />
   </div>
 );
 
@@ -130,8 +200,23 @@ export const SaintMedal = ({ size = 48, className = "" }: MarkProps) => (
     focusable="false"
     className={className}
   >
-    <circle cx="24" cy="24" r="21" fill="none" stroke="#14110F" strokeWidth="3" />
-    <circle cx="24" cy="24" r="16" fill="none" stroke="#14110F" strokeWidth="2" strokeDasharray="2 3" />
+    <circle
+      cx="24"
+      cy="24"
+      r="21"
+      fill="none"
+      stroke="#14110F"
+      strokeWidth="3"
+    />
+    <circle
+      cx="24"
+      cy="24"
+      r="16"
+      fill="none"
+      stroke="#14110F"
+      strokeWidth="2"
+      strokeDasharray="2 3"
+    />
     <g stroke="#14110F" strokeWidth="3" strokeLinecap="square">
       <path d="M24 11v26M15 20h18" />
     </g>
@@ -160,31 +245,52 @@ export const CourtLines = ({ className = "" }: MarkProps) => (
 
 export const GeometricSymbols = ({ size = 28, className = "" }: MarkProps) => (
   <div className={`flex items-center gap-3 ${className}`} aria-hidden="true">
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth={3}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+    >
       <circle cx="14" cy="14" r="11" />
       <circle cx="14" cy="14" r="2.5" fill="currentColor" />
     </svg>
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth={3} strokeLinejoin="miter">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+      strokeLinejoin="miter"
+    >
       <path d="M14 3 26 25H2z" />
     </svg>
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth={3}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+    >
       <rect x="3" y="3" width="22" height="22" />
       <path d="M3 14h22" />
     </svg>
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth={3}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+    >
       <path d="M14 2 26 14 14 26 2 14z" />
     </svg>
   </div>
 );
 
 export const SawdustFrieze = () => (
-  <div className="sawdust-frieze" aria-hidden="true">
-    {Array.from({ length: 44 }, (_, index) => (
-      <span
-        key={index}
-        className="sawdust-diamond"
-        style={{ background: index % 3 === 0 ? "#F5EFE0" : "#FDBB30" }}
-      />
-    ))}
-  </div>
+  <div className="sawdust-frieze" aria-hidden="true" />
 );

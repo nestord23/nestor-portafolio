@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import { m } from "framer-motion";
-import { Rosary } from "../brand/Ornaments";
 import { NavLink } from "../ui/NavLink";
 import { SECTION_IDS, SECTION_LABELS, type SectionId } from "../../lib/navigation";
 import MobileMenu from "./MobileMenu";
@@ -13,7 +12,6 @@ interface HeaderProps {
 
 const Header = ({ active, onNavigate }: HeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeIndex = SECTION_IDS.indexOf(active);
 
   return (
     <>
@@ -43,10 +41,6 @@ const Header = ({ active, onNavigate }: HeaderProps) => {
             <span className="title-md uppercase lg:hidden">Néstor M.</span>
             <span className="title-lg hidden uppercase lg:inline">Néstor Montenegro</span>
           </a>
-
-          <div className="hidden items-center md:flex" aria-hidden="true">
-            <Rosary count={5} size={20} activeIndex={activeIndex} activeColor="#FDBB30" />
-          </div>
 
           <div className="hidden items-center gap-2 md:flex">
             {SECTION_IDS.map((id) => (

@@ -444,21 +444,14 @@
 }
 
 .sawdust-frieze {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  width: 100%;
   height: 20px;
-  overflow: hidden;
-  background: var(--color-cucurucho);
+  background-color: var(--color-cucurucho);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='20' viewBox='0 0 72 20'%3E%3Cg stroke='%2314110F' stroke-width='1'%3E%3Crect x='7' y='5' width='10' height='10' transform='rotate(45 12 10)' fill='%23F5EFE0'/%3E%3Crect x='31' y='5' width='10' height='10' transform='rotate(45 36 10)' fill='%23FDBB30'/%3E%3Crect x='55' y='5' width='10' height='10' transform='rotate(45 60 10)' fill='%23FDBB30'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: 72px 20px;
   border-bottom: 4px solid var(--color-ink);
-}
-
-.sawdust-diamond {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  transform: rotate(45deg);
-  border: 1px solid var(--color-ink);
 }
 
 .particle-fallback {
