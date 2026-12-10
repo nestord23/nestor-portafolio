@@ -23,7 +23,8 @@ const Hero = ({ onNavigate }: HeroProps) => (
     id="inicio"
     className="relative flex min-h-[calc(100dvh-68px)] items-center overflow-hidden bg-paper py-4 md:min-h-[calc(100dvh-84px)] md:py-10"
   >
-    <CourtLines className="text-ink" />
+    {/* Fondo de cancha: ancho completo y solo visible desde md (≥768px). */}
+    <CourtLines className="text-ink hidden md:block" />
 
     <span
       aria-hidden="true"

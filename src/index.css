@@ -425,6 +425,7 @@
 /* ── Ornamentos ────────────────────────────────────────────────────── */
 
 .court-lines {
+  /* 100% = todo el área visible (100vw incluye el scrollbar y se recortaría). */
   position: absolute;
   inset: 0;
   width: 100%;

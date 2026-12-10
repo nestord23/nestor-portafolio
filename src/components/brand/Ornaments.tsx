@@ -66,7 +66,11 @@ export const LionMark = ({
         {/* Patas delanteras sujetando el escudo */}
         <circle cx="21" cy="35.5" r="3.2" fill={primary} />
         <circle cx="39" cy="35.5" r="3.2" fill={primary} />
-        <path d="M20 38.8v1.8M22.5 38.8v1.8M37.5 38.8v1.8M40 38.8v1.8" strokeWidth={1.4} fill="none" />
+        <path
+          d="M20 38.8v1.8M22.5 38.8v1.8M37.5 38.8v1.8M40 38.8v1.8"
+          strokeWidth={1.4}
+          fill="none"
+        />
 
         {/* Melena en púas */}
         <path d={mane} fill={primary} />
@@ -77,14 +81,26 @@ export const LionMark = ({
           fill={face}
           strokeWidth={2.4}
         />
-        <path d="M24.3 14.2l4 2.2M35.7 14.2l-4 2.2" strokeWidth={2} fill="none" />
+        <path
+          d="M24.3 14.2l4 2.2M35.7 14.2l-4 2.2"
+          strokeWidth={2}
+          fill="none"
+        />
         <circle cx="27.2" cy="18" r="1.1" fill={ink} stroke="none" />
         <circle cx="32.8" cy="18" r="1.1" fill={ink} stroke="none" />
         <path d="M28.3 19h3.4l-1.7 2z" fill={ink} strokeWidth={1.2} />
 
         {/* Boca abierta rugiendo */}
-        <path d="M26 22.5Q30 21.2 34 22.5L32.8 26.5Q30 28 27.2 26.5Z" fill={ink} strokeWidth={1.5} />
-        <path d="M26.8 22.6l1.1 2.4 1.1-2.2zM31 22.4l1.1 2.2 1.1-2.4z" fill={face} stroke="none" />
+        <path
+          d="M26 22.5Q30 21.2 34 22.5L32.8 26.5Q30 28 27.2 26.5Z"
+          fill={ink}
+          strokeWidth={1.5}
+        />
+        <path
+          d="M26.8 22.6l1.1 2.4 1.1-2.2zM31 22.4l1.1 2.2 1.1-2.4z"
+          fill={face}
+          stroke="none"
+        />
       </g>
     </svg>
   );
@@ -169,26 +185,81 @@ export const RosaryPendant = ({ size = 56, className = "" }: MarkProps) => (
   </svg>
 );
 
-export const RosarySeparator = ({ className = "" }: MarkProps) => (
-  <div className={`flex w-full items-center justify-center gap-3 ${className}`}>
-    <Rosary
-      count={7}
-      size={11}
-      className="max-w-[38%]"
-      beadColor="#860038"
-      activeColor="#FDBB30"
-    />
-    <div className="stamp flex h-11 w-14 items-center justify-center border-[3px] border-ink bg-cavs-wine shadow-brutal-sm">
-      <LionMark size={30} primary="#FDBB30" accent="#FDBB30" />
-    </div>
-    <Rosary
-      count={7}
-      size={11}
-      className="max-w-[38%]"
-      beadColor="#860038"
-      activeColor="#FDBB30"
-    />
-  </div>
+type RosarySeparatorProps = MarkProps & {
+  /** Decena resaltada (1–5). 0 = ninguna. */
+  activeDecade?: 0 | 1 | 2 | 3 | 4 | 5;
+};
+
+const BEAD = "#860038";
+const ACTIVE = "#FDBB30";
+const SMALL = 5; // radio Avemaría
+const BIG = 8; // radio Padrenuestro / Gloria
+const GAP = 3; // espacio entre cuentas
+const GROUP_GAP = 7; // espacio extra entre secciones
+const CROSS_W = 30;
+const PAD = 3;
+const H = 2 * BIG + 2 * PAD;
+const CY = H / 2;
+
+type BeadDef = { x: number; r: number; decade: number };
+
+/* Se calcula una sola vez: posiciones de todas las cuentas */
+const { beads, WIDTH } = (() => {
+  const out: BeadDef[] = [];
+  let x = PAD + CROSS_W + GROUP_GAP;
+
+  const push = (r: number, decade: number) => {
+    out.push({ x: x + r, r, decade });
+    x += 2 * r + GAP;
+  };
+
+  // Cola: Padrenuestro, 3 Avemarías, Gloria
+  push(BIG, 0);
+  push(SMALL, 0);
+  push(SMALL, 0);
+  push(SMALL, 0);
+  push(BIG, 0);
+
+  // 5 decenas: 1 cuenta grande + 10 pequeñas
+  for (let d = 1; d <= 5; d++) {
+    x += GROUP_GAP;
+    push(BIG, d);
+    for (let i = 0; i < 10; i++) push(SMALL, d);
+  }
+
+  return { beads: out, WIDTH: x - GAP + PAD };
+})();
+
+export const RosarySeparator = ({
+  className = "",
+  activeDecade = 0,
+}: RosarySeparatorProps) => (
+  <svg
+    role="img"
+    aria-label="Rosario de cinco misterios"
+    viewBox={`0 0 ${WIDTH} ${H}`}
+    className={`block h-auto w-full text-ink ${className}`}
+    fill="none"
+  >
+    {/* Crucifijo */}
+    <g stroke="currentColor" strokeWidth={1.5} fill={BEAD}>
+      <rect x={PAD + 10} y={CY - 9} width={6} height={18} />
+      <rect x={PAD + 5} y={CY - 5} width={16} height={6} />
+    </g>
+
+    {/* Cuentas */}
+    {beads.map((b, i) => (
+      <circle
+        key={i}
+        cx={b.x}
+        cy={CY}
+        r={b.r}
+        fill={b.decade !== 0 && b.decade === activeDecade ? ACTIVE : BEAD}
+        stroke="currentColor"
+        strokeWidth={1.5}
+      />
+    ))}
+  </svg>
 );
 
 export const SaintMedal = ({ size = 48, className = "" }: MarkProps) => (
@@ -223,25 +294,79 @@ export const SaintMedal = ({ size = 48, className = "" }: MarkProps) => (
   </svg>
 );
 
-export const CourtLines = ({ className = "" }: MarkProps) => (
-  <svg
-    viewBox="0 0 800 400"
-    preserveAspectRatio="none"
-    aria-hidden="true"
-    focusable="false"
-    className={`court-lines ${className}`}
-  >
-    <g stroke="currentColor" strokeWidth={4} fill="none">
-      <rect x="8" y="8" width="784" height="384" />
-      <line x1="400" y1="8" x2="400" y2="392" />
-      <circle cx="400" cy="200" r="60" />
-      <rect x="8" y="110" width="120" height="180" />
-      <rect x="672" y="110" width="120" height="180" />
-      <path d="M128 30 A220 220 0 0 1 128 370" />
-      <path d="M672 30 A220 220 0 0 0 672 370" />
-    </g>
-  </svg>
-);
+export const CourtLines = ({ className = "" }: MarkProps) => {
+  // Mantiene el grosor de línea aunque el SVG se escale
+  const p = { vectorEffect: "non-scaling-stroke" as const };
+
+  // Mitad izquierda de la cancha (la derecha es un espejo)
+  const Half = () => (
+    <>
+      {/* Pintura (zona) 4.9 m x 5.8 m */}
+      <rect
+        x="0"
+        y="151.5"
+        width="174"
+        height="147"
+        fill="currentColor"
+        fillOpacity=".08"
+        {...p}
+      />
+
+      {/* Círculo de tiro libre r = 1.8 m: mitad sólida y mitad punteada */}
+      <path d="M174 171 A54 54 0 0 1 174 279" {...p} />
+      <path d="M174 171 A54 54 0 0 0 174 279" strokeDasharray="8 7" {...p} />
+
+      {/* Línea de triple: esquinas a 0.9 m de la banda, radio 6.75 m */}
+      <path d="M0 27 H89.7 A202.5 202.5 0 0 1 89.7 423 H0" {...p} />
+
+      {/* Semicírculo de zona restringida r = 1.25 m */}
+      <path d="M0 187.5 H47.25 A37.5 37.5 0 0 1 47.25 262.5 H0" {...p} />
+
+      {/* Tablero (1.8 m), soporte y aro */}
+      <line x1="36" y1="198" x2="36" y2="252" strokeWidth={5} {...p} />
+      <line x1="36" y1="225" x2="40.5" y2="225" {...p} />
+      <circle cx="47.25" cy="225" r="6.75" {...p} />
+
+      {/* Marcas laterales de la zona */}
+      {[60, 90, 120, 150].map((x) => (
+        <g key={x}>
+          <line x1={x} y1="151.5" x2={x} y2="141" {...p} />
+          <line x1={x} y1="298.5" x2={x} y2="309" {...p} />
+        </g>
+      ))}
+    </>
+  );
+
+  return (
+    // none estira la cancha al 100% del contenedor: sin franjas vacías en
+    // pantallas anchas. El padding de 3 del viewBox evita recortar el trazo.
+    <svg
+      viewBox="-3 -3 846 456"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+      className={`court-lines ${className}`}
+    >
+      <g
+        stroke="currentColor"
+        strokeWidth={3}
+        fill="none"
+        strokeLinecap="round"
+      >
+        {/* Perímetro, línea central y círculo central r = 1.8 m */}
+        <rect x="0" y="0" width="840" height="450" {...p} />
+        <line x1="420" y1="0" x2="420" y2="450" {...p} />
+        <circle cx="420" cy="225" r="54" {...p} />
+        <circle cx="420" cy="225" r="3" fill="currentColor" {...p} />
+
+        <Half />
+        <g transform="translate(840 0) scale(-1 1)">
+          <Half />
+        </g>
+      </g>
+    </svg>
+  );
+};
 
 export const GeometricSymbols = ({ size = 28, className = "" }: MarkProps) => (
   <div className={`flex items-center gap-3 ${className}`} aria-hidden="true">
