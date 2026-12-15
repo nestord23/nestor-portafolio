@@ -22,7 +22,7 @@ const ScrollToTop = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
-          className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center border-[3px] border-ink bg-cavs-gold text-ink shadow-brutal-sm md:h-12 md:w-12"
+          className="scroll-to-top fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center border-[3px] border-ink bg-cavs-gold text-ink shadow-brutal-sm md:h-12 md:w-12"
         >
           <ArrowUp size={22} strokeWidth={2.5} aria-hidden="true" />
         </m.button>

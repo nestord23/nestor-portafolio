@@ -267,7 +267,7 @@ const BasketballScene = () => {
   return (
     <div
       ref={containerRef}
-      className="h-28 w-full md:h-44"
+      className="hero-scene w-full"
       role="img"
       aria-label="Balón de baloncesto en rotación"
     >

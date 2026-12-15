@@ -6,7 +6,6 @@ import { BrutalButton } from "../ui/BrutalButton";
 import { Chip } from "../ui/Chip";
 import { SectionLabel } from "../ui/SectionLabel";
 import { riseIn, EASE_OUT, VIEWPORT_ONCE } from "../../lib/animations";
-import type { SectionId } from "../../lib/navigation";
 
 const BasketballScene = lazy(() => import("../effects/BasketballScene"));
 
@@ -14,11 +13,7 @@ const TECH_STACK = ["React", "TypeScript", "Node.js", "Rust"];
 
 const heroWords = ["Néstor", "Montenegro"];
 
-interface HeroProps {
-  onNavigate: (id: SectionId) => void;
-}
-
-const Hero = ({ onNavigate }: HeroProps) => (
+const Hero = () => (
   <section
     id="inicio"
     className="relative flex min-h-[calc(100dvh-68px)] items-center overflow-hidden bg-paper py-4 md:min-h-[calc(100dvh-84px)] md:py-10"
@@ -104,7 +99,7 @@ const Hero = ({ onNavigate }: HeroProps) => (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap md:mt-8 md:gap-4">
           <BrutalButton
             tone="wine"
-            onClick={() => onNavigate("proyectos")}
+            href="#proyectos"
             className="px-3 py-3 md:px-7 md:py-3.5"
           >
             Ver proyectos
@@ -112,7 +107,7 @@ const Hero = ({ onNavigate }: HeroProps) => (
           </BrutalButton>
           <BrutalButton
             tone="gold"
-            onClick={() => onNavigate("contacto")}
+            href="#contacto"
             className="px-3 py-3 md:px-7 md:py-3.5"
           >
             Contactar

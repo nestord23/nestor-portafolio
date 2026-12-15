@@ -18,8 +18,23 @@ export const SECTION_LABELS: Record<SectionId, string> = {
   contacto: "Contacto",
 };
 
-const topOffset = () => (window.innerWidth < 768 ? 68 : 84);
+// Altura real del header: incluye el borde y el inset seguro, a diferencia de un valor fijo.
+const topOffset = () => document.getElementById("site-header")?.offsetHeight ?? 0;
 const SPY_LOCK_MS = 1000;
+
+const readActiveSection = (): SectionId => {
+  const probe = window.scrollY + topOffset() + 24;
+  let current: SectionId = "inicio";
+
+  for (const id of SECTION_IDS) {
+    const element = document.getElementById(id);
+    if (!element) continue;
+    const top = element.getBoundingClientRect().top + window.scrollY;
+    if (probe >= top) current = id;
+  }
+
+  return current;
+};
 
 export const useActiveSection = () => {
   const [active, setActive] = useState<SectionId>("inicio");
@@ -32,18 +47,7 @@ export const useActiveSection = () => {
     const update = () => {
       frame = null;
       if (locked.current) return;
-
-      const probe = window.scrollY + topOffset() + 24;
-      let current: SectionId = "inicio";
-
-      for (const id of SECTION_IDS) {
-        const element = document.getElementById(id);
-        if (!element) continue;
-        const top = element.getBoundingClientRect().top + window.scrollY;
-        if (probe >= top) current = id;
-      }
-
-      setActive(current);
+      setActive(readActiveSection());
     };
 
     const onScroll = () => {
@@ -92,6 +96,7 @@ export const useActiveSection = () => {
     if (lockTimer.current !== null) window.clearTimeout(lockTimer.current);
     lockTimer.current = window.setTimeout(() => {
       locked.current = false;
+      setActive(readActiveSection());
     }, SPY_LOCK_MS);
   }, []);
 

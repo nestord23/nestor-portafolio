@@ -1,0 +1,5 @@
+{
+  // Tailwind v4 usa at-rules propias (@theme, @utility, @variant) que el
+  // validador CSS integrado del editor no conoce de forma nativa.
+  "css.lint.unknownAtRules": "ignore"
+}

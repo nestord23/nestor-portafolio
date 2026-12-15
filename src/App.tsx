@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react";
 import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import Header from "./components/layout/Header";
 import { Marquee } from "./components/layout/Marquee";
@@ -12,22 +11,16 @@ import Hero from "./components/sections/Hero";
 import Projects from "./components/sections/Projects";
 import { useActiveSection } from "./lib/navigation";
 
-const ParticleField = lazy(() => import("./components/effects/ParticleField"));
-
 const App = () => {
   const { active, goTo } = useActiveSection();
 
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
-        <Suspense fallback={null}>
-          <ParticleField activeSection={active} />
-        </Suspense>
-
         <Header active={active} onNavigate={goTo} />
 
         <main className="relative z-10">
-          <Hero onNavigate={goTo} />
+          <Hero />
           <Marquee />
           <About />
           <RosaryDivider />

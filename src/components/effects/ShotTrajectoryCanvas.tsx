@@ -27,8 +27,8 @@ const lineFragmentShader = `
   void main() {
     float wave = sin(vUv.x * 18.0 - uTime * 0.8) * 0.05;
     float distance = abs(vUv.y - 0.5 - wave);
-    float core = smoothstep(0.012, 0.0, distance);
-    float halo = smoothstep(0.06, 0.0, distance);
+    float core = 1.0 - smoothstep(0.0, 0.012, distance);
+    float halo = 1.0 - smoothstep(0.0, 0.06, distance);
 
     vec3 purple = vec3(0.333, 0.145, 0.510);
     vec3 gold = vec3(0.992, 0.725, 0.153);
@@ -69,7 +69,7 @@ const beadFragmentShader = `
     vec2 center = gl_PointCoord - vec2(0.5);
     float distance = length(center);
     if (distance > 0.5) discard;
-    float edge = smoothstep(0.5, 0.4, distance);
+    float edge = 1.0 - smoothstep(0.4, 0.5, distance);
     vec3 color = mix(vec3(0.078, 0.067, 0.059), vec3(0.992, 0.725, 0.153), edge);
     gl_FragColor = vec4(color, vAlpha);
   }

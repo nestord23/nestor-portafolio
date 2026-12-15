@@ -203,6 +203,12 @@
   box-shadow: 4px 4px 0 var(--color-ink);
 }
 
+/* Doble indicador de foco: anillo claro sobre fondos oscuros, oscuro sobre claros. */
+.scroll-to-top:focus-visible {
+  outline-color: var(--color-paper);
+  box-shadow: 0 0 0 6px var(--color-ink), 4px 4px 0 var(--color-ink);
+}
+
 .brutal-card {
   background: var(--color-paper);
   border: 3px solid var(--color-ink);
@@ -453,15 +459,6 @@
   background-position: left center;
   background-size: 72px 20px;
   border-bottom: 4px solid var(--color-ink);
-}
-
-.particle-fallback {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--color-ink) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.08;
-  pointer-events: none;
 }
 
 /* ── Conteo y entrada ──────────────────────────────────────────────── */

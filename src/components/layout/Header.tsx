@@ -16,6 +16,7 @@ const Header = ({ active, onNavigate }: HeaderProps) => {
   return (
     <>
       <m.header
+        id="site-header"
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.3 }}
