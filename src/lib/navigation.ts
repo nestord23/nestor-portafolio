@@ -90,7 +90,11 @@ export const useActiveSection = () => {
     locked.current = true;
 
     const top = element.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top - topOffset(), behavior: "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: top - topOffset(),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
     window.history.replaceState(null, "", `#${id}`);
 
     if (lockTimer.current !== null) window.clearTimeout(lockTimer.current);

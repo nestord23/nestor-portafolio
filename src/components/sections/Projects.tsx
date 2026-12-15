@@ -5,7 +5,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { PROJECTS } from "../../data/projects";
 
 const Projects = () => (
-  <section id="proyectos" className="bg-cavs-navy py-10 text-paper md:py-20">
+  <section id="proyectos" tabIndex={-1} className="bg-cavs-navy py-10 text-paper md:py-20">
     <SawdustFrieze />
 
     <div className="section-shell mt-10">

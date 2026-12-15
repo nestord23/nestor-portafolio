@@ -33,7 +33,7 @@ const SERVICES = [
 ];
 
 const Contact = () => (
-  <section id="contacto" className="bg-sixers-blue py-10 text-white md:py-20">
+  <section id="contacto" tabIndex={-1} className="bg-sixers-blue py-10 text-white md:py-20">
     <div className="section-shell">
       <SectionLabel tone="white" className="mb-6">05 · Contacto</SectionLabel>
 

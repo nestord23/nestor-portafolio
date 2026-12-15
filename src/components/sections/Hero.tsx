@@ -35,6 +35,7 @@ const handleCtaClick =
     }
     event.preventDefault();
     onNavigate(id);
+    document.getElementById(id)?.focus({ preventScroll: true });
   };
 
 const Hero = ({ onNavigate }: HeroProps) => (
