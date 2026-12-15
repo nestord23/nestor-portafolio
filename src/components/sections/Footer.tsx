@@ -1,33 +1,18 @@
-import { m } from "framer-motion";
+import { GeometricSymbols, LionMark, SaintMedal } from "../brand/Ornaments";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="py-12 px-6 border-t border-white/5">
-      <div className="max-w-6xl mx-auto text-center">
-        <m.div
-          className="text-slate/50 text-sm font-mono"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <span>© {currentYear} Néstor Montenegro · Desarrollador Web</span>
-        </m.div>
-
-        <m.p
-          className="text-slate/40 text-xs font-mono mt-3"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          Disponible para oportunidades profesionales
-        </m.p>
+const Footer = () => (
+  <footer className="relative z-10 border-t-4 border-ink bg-paper py-6 text-ink md:py-8">
+    <div className="section-shell flex flex-col items-center justify-between gap-5 md:flex-row">
+      <p className="label-sm text-center md:text-left">
+        © 2026 Néstor Montenegro · Desarrollador Full Stack · Guatemala
+      </p>
+      <div className="flex items-center gap-4" aria-hidden="true">
+        <GeometricSymbols size={28} className="[&>svg]:h-5 [&>svg]:w-5 md:[&>svg]:h-7 md:[&>svg]:w-7" />
+        <LionMark size={28} primary="#860038" accent="#FDBB30" />
+        <SaintMedal size={28} />
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;
