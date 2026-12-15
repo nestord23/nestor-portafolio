@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 export type Tone = "wine" | "gold" | "paper" | "navy" | "white";
 
@@ -13,7 +13,7 @@ const TONES: Record<Tone, string> = {
 interface BrutalButtonProps {
   children: ReactNode;
   tone?: Tone;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
   href?: string;
   external?: boolean;
   className?: string;
@@ -35,6 +35,7 @@ export const BrutalButton = ({
     return (
       <a
         href={href}
+        onClick={onClick}
         className={classes}
         aria-label={ariaLabel}
         target={external ? "_blank" : undefined}

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import type { MouseEvent } from "react";
 import { m } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { CourtLines, LionMark } from "../brand/Ornaments";
@@ -6,6 +7,7 @@ import { BrutalButton } from "../ui/BrutalButton";
 import { Chip } from "../ui/Chip";
 import { SectionLabel } from "../ui/SectionLabel";
 import { riseIn, EASE_OUT, VIEWPORT_ONCE } from "../../lib/animations";
+import type { SectionId } from "../../lib/navigation";
 
 const BasketballScene = lazy(() => import("../effects/BasketballScene"));
 
@@ -13,7 +15,29 @@ const TECH_STACK = ["React", "TypeScript", "Node.js", "Rust"];
 
 const heroWords = ["Néstor", "Montenegro"];
 
-const Hero = () => (
+interface HeroProps {
+  onNavigate: (id: SectionId) => void;
+}
+
+const handleCtaClick =
+  (onNavigate: (id: SectionId) => void, id: SectionId) =>
+  (event: MouseEvent<HTMLElement>) => {
+    // Los clics con modificador conservan el comportamiento nativo del enlace.
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(id);
+  };
+
+const Hero = ({ onNavigate }: HeroProps) => (
   <section
     id="inicio"
     className="relative flex min-h-[calc(100dvh-68px)] items-center overflow-hidden bg-paper py-4 md:min-h-[calc(100dvh-84px)] md:py-10"
@@ -100,6 +124,7 @@ const Hero = () => (
           <BrutalButton
             tone="wine"
             href="#proyectos"
+            onClick={handleCtaClick(onNavigate, "proyectos")}
             className="px-3 py-3 md:px-7 md:py-3.5"
           >
             Ver proyectos
@@ -108,6 +133,7 @@ const Hero = () => (
           <BrutalButton
             tone="gold"
             href="#contacto"
+            onClick={handleCtaClick(onNavigate, "contacto")}
             className="px-3 py-3 md:px-7 md:py-3.5"
           >
             Contactar

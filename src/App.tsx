@@ -20,7 +20,7 @@ const App = () => {
         <Header active={active} onNavigate={goTo} />
 
         <main className="relative z-10">
-          <Hero />
+          <Hero onNavigate={goTo} />
           <Marquee />
           <About />
           <RosaryDivider />
